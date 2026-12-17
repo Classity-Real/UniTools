@@ -39,68 +39,56 @@ fun KernelSuNavigationBar(
     items: List<NavigationItem>,
     modifier: Modifier = Modifier
 ) {
-    Box(
+    Surface(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        contentAlignment = Alignment.Center
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        tonalElevation = 2.dp
     ) {
-        Surface(
+        Row(
             modifier = Modifier
-                .widthIn(max = 480.dp)
-                .wrapContentWidth(),
-            shape = RoundedCornerShape(28.dp),
-            color = Color.Transparent,
-            tonalElevation = 0.dp
+                .fillMaxWidth()
+                .padding(horizontal = 6.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                modifier = Modifier.padding(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                items.forEach { item ->
-                    val scale by animateFloatAsState(
-                        targetValue = if (item.selected) 1.05f else 1.0f,
-                        animationSpec = spring(dampingRatio = 0.55f, stiffness = 400f),
-                        label = "nav_item_scale"
-                    )
+            items.forEach { item ->
+                val containerColor by animateColorAsState(
+                    targetValue = if (item.selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+                    label = "nav_container_color"
+                )
+                val contentColor by animateColorAsState(
+                    targetValue = if (item.selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                    label = "nav_content_color"
+                )
 
-                    val containerColor by animateColorAsState(
-                        targetValue = if (item.selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-                        label = "nav_container_color"
-                    )
-
-                    val contentColor by animateColorAsState(
-                        targetValue = if (item.selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                        label = "nav_content_color"
-                    )
-
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = containerColor,
-                        modifier = Modifier
-                            .graphicsLayer(scaleX = scale, scaleY = scale)
-                            .clip(RoundedCornerShape(20.dp))
-                            .clickable { item.onClick() }
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = containerColor,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable { item.onClick() }
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(5.dp)
-                        ) {
-                            Icon(
-                                imageVector = item.icon,
-                                contentDescription = item.title,
-                                tint = contentColor,
-                                modifier = Modifier.size(20.dp)
+                        Icon(
+                            imageVector = item.icon,
+                            contentDescription = item.title,
+                            tint = contentColor,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        if (item.selected) {
+                            Text(
+                                text = item.title,
+                                color = contentColor,
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1
                             )
-                            if (item.selected) {
-                                Text(
-                                    text = item.title,
-                                    color = contentColor,
-                                    style = MaterialTheme.typography.labelMedium
-                                )
-                            }
                         }
                     }
                 }

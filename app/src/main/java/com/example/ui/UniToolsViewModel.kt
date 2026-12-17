@@ -62,7 +62,7 @@ data class UniToolsUiState(
     val fileRefreshTrigger: Int = 0,
     // Configuration from UniTools Configurations Center
     val config: UniToolsConfig = UniToolsConfig(),
-    val theme: AppTheme = AppTheme.MATERIAL
+    val theme: AppTheme = AppTheme.M3_EXPRESSIVE
 )
 
 class UniToolsViewModel(application: Application) : AndroidViewModel(application) {

@@ -48,13 +48,13 @@ fun ThemeSettingsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = "Theme",
-            style = MaterialTheme.typography.headlineMedium,
+            text = "Appearance",
+            style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
         Text(
-            text = "Pick how UniTools looks across the console, file manager and flash screens. Applies instantly and is saved on device.",
+            text = "Choose a look. Changes apply instantly.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -87,9 +87,8 @@ fun ThemeSettingsScreen(
             }
         }
 
-        Spacer(Modifier.height(8.dp))
         Text(
-            text = "Applies across the console, file manager and flash screens. Saved on device — no restart needed.",
+            text = "Material 3 Expressive is the default: clear shapes, calm colors, compact layout.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

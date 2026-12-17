@@ -72,7 +72,7 @@ fun ConsoleBottomSheet(
     }
 
     val heightAnimation by animateDpAsState(
-        targetValue = if (isExpanded) 360.dp else 58.dp,
+        targetValue = if (isExpanded) 320.dp else 52.dp,
         label = "console_height"
     )
 
@@ -98,10 +98,10 @@ fun ConsoleBottomSheet(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(58.dp)
+                    .height(52.dp)
                     .background(headerBg)
                     .clickable { onToggleExpand(!isExpanded) }
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {

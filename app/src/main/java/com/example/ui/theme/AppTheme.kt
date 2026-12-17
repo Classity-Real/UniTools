@@ -11,25 +11,25 @@ enum class AppTheme(
     val label: String,
     val description: String
 ) {
-    MATERIAL(
-        label = "Material",
-        description = "Default dynamic palette from your wallpaper"
-    ),
     M3_EXPRESSIVE(
         label = "Material 3 Expressive",
-        description = "Bolder shapes, larger controls, springier motion"
+        description = "Calm, expressive shapes with compact controls (recommended)"
+    ),
+    MATERIAL(
+        label = "Material You",
+        description = "Dynamic colors from your wallpaper"
     ),
     MONO_CONSOLE(
         label = "Mono Console",
-        description = "Flat dark surfaces tuned for long flash sessions"
+        description = "Flat dark surfaces for long flash sessions"
     );
 
     companion object {
         fun fromName(name: String?): AppTheme = when (name) {
             // Legacy value saved by earlier builds.
             "LIQUID_GLASS" -> MONO_CONSOLE
-            null -> MATERIAL
-            else -> entries.firstOrNull { it.name == name } ?: MATERIAL
+            null -> M3_EXPRESSIVE
+            else -> entries.firstOrNull { it.name == name } ?: M3_EXPRESSIVE
         }
     }
 }

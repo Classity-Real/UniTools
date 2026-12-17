@@ -156,12 +156,12 @@ fun ToolsScreen(
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 0.dp, bottom = 112.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(top = 4.dp, bottom = 96.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         // Android 15 Group 1: Device Maintenance Actions
         item {
-            Android15CardGroup(title = "Device Maintenance") {
+            Android15CardGroup(title = "Maintenance") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     ActionTile(
                         modifier = Modifier.fillMaxWidth(),
@@ -198,7 +198,7 @@ fun ToolsScreen(
 
         // Android 15 Group 2: Repartition by XML
         item {
-            Android15CardGroup(title = "Repartition by XML") {
+            Android15CardGroup(title = "Repartition") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Surface(
                         modifier = Modifier.size(38.dp),
@@ -390,7 +390,7 @@ fun ToolsScreen(
 
         // Android 15 Group 3: Slot Switcher
         item {
-            Android15CardGroup(title = "A/B Active Slot Switcher") {
+            Android15CardGroup(title = "A/B slot") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Surface(
                         modifier = Modifier.size(36.dp),
@@ -450,14 +450,14 @@ fun ToolsScreen(
 
         // Android 15 Group 4: Hardware Power & Reboots
         item {
-            Android15CardGroup(title = "Hardware Reboots & Controls") {
+            Android15CardGroup(title = "Power") {
                 Text(
-                    text = "Execute direct hardware control commands via spd_dump",
+                    text = "Send reboot or power commands via spd_dump.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

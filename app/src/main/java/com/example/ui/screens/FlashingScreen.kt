@@ -29,7 +29,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -128,128 +127,55 @@ fun FlashingScreen(
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 0.dp, bottom = 112.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(top = 4.dp, bottom = 96.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item {
-            Android15CardGroup(title = "Flashing") {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Android15CardGroup(title = "Quick actions") {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     ActionTile(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.weight(1f),
                         icon = Icons.Default.LockOpen,
-                        label = "Unlock bootloader",
+                        label = "Unlock",
                         onClick = onUnlockBootloader,
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
                         iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                         enabled = !uiState.isExecuting && uiState.config.flashingUnlockBootloader
                     )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        ActionTile(
-                            modifier = Modifier.weight(1f),
-                            icon = Icons.Default.FolderOpen,
-                            label = "Add image",
-                            onClick = { filePickerLauncher.launch("*/*") },
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                            iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                            enabled = !uiState.isExecuting && uiState.config.flashingAddPartition
-                        )
-                        ActionTile(
-                            modifier = Modifier.weight(1f),
-                            icon = Icons.Default.FlashOn,
-                            label = "Flash queue",
-                            onClick = onFlashAll,
-                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                            iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                            enabled = !uiState.isExecuting && uiState.config.flashingFlashQueue && uiState.flashTasks.isNotEmpty()
-                        )
-                    }
-                }
-            }
-        }
-
-        item {
-            Android15CardGroup(title = "Bootloader Unlock") {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
+                    ActionTile(
                         modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Surface(
-                            modifier = Modifier.size(42.dp),
-                            shape = RoundedCornerShape(14.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.Security,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                            }
-                        }
-                        Spacer(modifier = Modifier.width(14.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "Automated SPL Unlock",
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = "Backs up loader, writes token and verifies miscdata",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-                }
-
-                Android15GroupDivider()
-
-                Text(
-                    text = "1. Safe backup of splloader & uboot\n2. Generate spl-unlock binary token\n3. Flash modified uboot\n4. Execute unlock payload via BROM\n5. Verify status from miscdata\n6. Safely restore original splloader",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    lineHeight = 18.sp
-                )
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                Button(
-                    onClick = onUnlockBootloader,
-                    enabled = !uiState.isExecuting && uiState.config.flashingUnlockBootloader,
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("btn_unlock_bootloader")
-                ) {
-                    Icon(imageVector = Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(if (uiState.config.flashingUnlockBootloader) "Start Bootloader Unlock" else "Bootloader Unlock (Disabled in Config)")
+                        icon = Icons.Default.FolderOpen,
+                        label = "Add image",
+                        onClick = { filePickerLauncher.launch("*/*") },
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        enabled = !uiState.isExecuting && uiState.config.flashingAddPartition
+                    )
+                    ActionTile(
+                        modifier = Modifier.weight(1f),
+                        icon = Icons.Default.FlashOn,
+                        label = "Flash queue",
+                        onClick = onFlashAll,
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                        iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
+                        enabled = !uiState.isExecuting && uiState.config.flashingFlashQueue && uiState.flashTasks.isNotEmpty()
+                    )
                 }
             }
         }
 
         item {
-            Android15CardGroup(title = "Partition Flashing") {
+            Android15CardGroup(title = "Flash partitions") {
                 Text(
-                    text = "Type target partition name or pick from suggestions, then select image file",
+                    text = "Pick a target partition, then add an image to the queue.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Box(modifier = Modifier.fillMaxWidth()) {
                         OutlinedTextField(
@@ -292,18 +218,17 @@ fun FlashingScreen(
 
                 Button(
                     onClick = { filePickerLauncher.launch("*/*") },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp)
                         .testTag("btn_pick_flash_file")
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Pick file")
+                    Text("Add image to queue")
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 val quickSuggestions = listOf("boot", "init_boot", "recovery", "vbmeta", "super", "misc", "dtbo", "userdata")
                 LazyRow(
